@@ -214,7 +214,7 @@ public class EntityTest {
         }
         emf.close();
     }
-
+// Ctrl + Alt + T : try-catch-finally문 설정 가능 단축키
     @Test
     @DisplayName("flush() 메서드 확인")
     void test9(){
@@ -235,6 +235,31 @@ public class EntityTest {
             System.out.println("---트랜잭션() 호출 hn---");
             et.commit();
             System.out.println("---트랜잭션() 호출 hn---");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            em.close();
+        }
+        emf.close();
+    }// Ctrl + Shift : 단어 단위로 처리 가능
+
+    void test10(){
+        EntityTransaction et = em.getTransaction();
+        et.begin();
+
+        try {
+            Memo memo = em.find(Memo.class, 10L);
+            System.out.println("memo.getId() = " + memo.getId());
+            System.out.println("memo.getUsername() = " + memo.getUsername());
+            System.out.println("memo.getContents() = " + memo.getContents());
+
+            System.out.println("\n수정을 진행 합니다.");
+            memo.setUsername("김수정");
+            memo.setContents("변경 감지 확인");
+
+            System.out.println("---트랜잭션 commit 전---");
+            et.commit();
+            System.out.println("---트랜잭션 commit 후---");
         } catch (Exception e) {
             throw new RuntimeException(e);
         } finally {
